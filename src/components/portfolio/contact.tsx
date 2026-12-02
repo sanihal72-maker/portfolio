@@ -4,31 +4,15 @@ import * as React from "react";
 import { Send, MessageCircle, Mail, Loader2, CheckCircle2 } from "lucide-react";
 import { usePortfolio } from "./data-context";
 import { Section, SectionHeading } from "./section";
-import { getIcon, getSocialIcon } from "./icons";
+import { getSocialIcon } from "./icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { toast } from "sonner";
 
-const BUDGETS = [
-  "Under $500",
-  "$500 – $1,500",
-  "$1,500 – $5,000",
-  "$5,000 – $15,000",
-  "$15,000+",
-  "Not sure yet",
-];
-
 export function Contact() {
-  const { profile, socials, services, settings } = usePortfolio();
+  const { profile, socials, settings } = usePortfolio();
   const [loading, setLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const honeypotRef = React.useRef<HTMLInputElement>(null);
@@ -50,8 +34,6 @@ export function Contact() {
       name: String(fd.get("name") || ""),
       email: String(fd.get("email") || ""),
       phone: String(fd.get("phone") || ""),
-      service: String(fd.get("service") || ""),
-      budget: String(fd.get("budget") || ""),
       details: String(fd.get("details") || ""),
     };
     setLoading(true);
@@ -123,43 +105,9 @@ export function Contact() {
                   </div>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone / WhatsApp</Label>
-                    <Input id="phone" name="phone" maxLength={40} placeholder="+8801xxxxxxxxx" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="service">Service</Label>
-                    <Select name="service">
-                      <SelectTrigger id="service">
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {services.map((s) => (
-                          <SelectItem key={s.id} value={s.title}>
-                            {s.title}
-                          </SelectItem>
-                        ))}
-                        <SelectItem value="Other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="budget">Project budget (optional)</Label>
-                  <Select name="budget">
-                    <SelectTrigger id="budget">
-                      <SelectValue placeholder="Select a range" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {BUDGETS.map((b) => (
-                        <SelectItem key={b} value={b}>
-                          {b}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="phone">Phone / WhatsApp</Label>
+                  <Input id="phone" name="phone" maxLength={40} placeholder="+8801xxxxxxxxx" />
                 </div>
 
                 <div className="space-y-2">
