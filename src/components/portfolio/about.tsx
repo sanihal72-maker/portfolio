@@ -54,23 +54,6 @@ export function About() {
               </div>
             </div>
           </div>
-
-          {/* quick stats */}
-          <div className="mt-6 grid grid-cols-3 gap-3">
-            {[
-              { value: `${profile.yearsExperience}+`, label: "Years" },
-              { value: `${profile.projectsDone}+`, label: "Projects" },
-              { value: `${profile.clientsServed}+`, label: "Clients" },
-            ].map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl border border-border bg-card p-4 text-center"
-              >
-                <div className="text-2xl font-bold text-foreground">{s.value}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
         {/* content */}

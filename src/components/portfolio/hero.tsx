@@ -33,23 +33,19 @@ export function Hero() {
   const name = profile?.name || "Arya Dev";
   const title = profile?.title || "Full-Stack Developer & Business Solutions Specialist";
   const bio = profile?.bio || "";
-  const projectsDone = profile?.projectsDone || 42;
-  const yearsExperience = profile?.yearsExperience || 6;
-  const clientsServed = profile?.clientsServed || 28;
 
   const [activeTab, setActiveTab] = React.useState<"code" | "arch" | "metrics">("code");
   const [copied, setCopied] = React.useState(false);
 
   const codeSnippet = `export const engineer = {
   name: "${name}",
-  role: "Full-Stack & Business Systems",
-  experience: "${yearsExperience}+ years production",
-  stack: [
-    "Next.js 16", "React 19", "TypeScript",
-    "Node.js", "Tailwind CSS", "Prisma"
+  role: "Full-Stack & ERP Architect",
+  focus: "Web, E-commerce & POS/ERP",
+  coreStack: [
+    "Next.js 16", "TypeScript", "React 19",
+    "Node.js", "Tailwind CSS", "Prisma ORM"
   ],
-  shipped: "${projectsDone}+ real-world systems",
-  status: "Available for new projects" ⚡
+  status: "Ready for high-impact projects"
 };`;
 
   const handleCopy = () => {
@@ -308,11 +304,11 @@ export function Hero() {
                     </div>
                     <div className="pl-4">
                       <span className="text-blue-300">role</span>:{" "}
-                      <span className="text-emerald-300">&quot;Full-Stack & ERP Architect&quot;</span>,
+                      <span className="text-emerald-300">&quot;Full-Stack &amp; ERP Architect&quot;</span>,
                     </div>
                     <div className="pl-4">
-                      <span className="text-blue-300">experience</span>:{" "}
-                      <span className="text-emerald-300">&quot;{yearsExperience}+ years production&quot;</span>,
+                      <span className="text-blue-300">focus</span>:{" "}
+                      <span className="text-emerald-300">&quot;Web, E-commerce &amp; POS/ERP&quot;</span>,
                     </div>
                     <div className="pl-4">
                       <span className="text-blue-300">coreStack</span>: [
@@ -328,16 +324,6 @@ export function Hero() {
                       <span className="text-amber-200">&quot;Prisma ORM&quot;</span>
                     </div>
                     <div className="pl-4">],</div>
-                    <div className="pl-4">
-                      <span className="text-blue-300">deliverables</span>: &#123;
-                    </div>
-                    <div className="pl-8">
-                      <span className="text-purple-300">projects</span>:{" "}
-                      <span className="text-amber-400 font-bold">{projectsDone}+</span>,{" "}
-                      <span className="text-purple-300">clients</span>:{" "}
-                      <span className="text-amber-400 font-bold">{clientsServed}+</span>
-                    </div>
-                    <div className="pl-4">&#125;,</div>
                     <div className="pl-4">
                       <span className="text-blue-300">status</span>:{" "}
                       <span className="text-emerald-400">&quot;Ready for high-impact projects&quot;</span>
@@ -454,14 +440,13 @@ export function Hero() {
 
                     <div className="rounded-xl border border-border/80 bg-card/60 p-4">
                       <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
-                        Shipped Systems
+                        Core Focus
                       </div>
                       <div className="mt-2 flex items-baseline gap-2">
-                        <span className="text-3xl font-bold text-amber-400">{projectsDone}+</span>
-                        <span className="text-xs text-muted-foreground">apps</span>
+                        <span className="text-2xl font-bold text-amber-400">POS &amp; Web</span>
                       </div>
                       <p className="mt-1 text-[11px] text-muted-foreground">
-                        Retail, Pharmacy, POS & Custom Web
+                        Retail, Pharmacy, E-commerce &amp; ERP
                       </p>
                     </div>
 
@@ -498,17 +483,17 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Floating Pill Bottom Left — Experience badge */}
+          {/* Floating Pill Bottom Left — Stack badge */}
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
             className="absolute left-2 -bottom-4 sm:-left-5 sm:-bottom-5 z-20 flex items-center gap-2.5 sm:gap-3 rounded-xl border border-border bg-card/95 px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl backdrop-blur-md"
           >
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary font-bold text-sm">
-              {yearsExperience}+
+            <div className="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+              <Code2 className="size-4" />
             </div>
             <div className="text-xs">
-              <div className="font-semibold text-foreground">Years Experience</div>
+              <div className="font-semibold text-foreground">Full-Stack Systems</div>
               <div className="text-[11px] text-muted-foreground">Building real software</div>
             </div>
           </motion.div>
@@ -521,7 +506,7 @@ export function Hero() {
           >
             <Sparkles className="size-4 text-primary" />
             <div className="text-xs font-medium text-foreground">
-              <span>{projectsDone}+ Projects Delivered</span>
+              <span>Production-Grade Software</span>
             </div>
           </motion.div>
         </motion.div>
